@@ -1,0 +1,54 @@
+@import '../../projects/form-fields/src/lib/styles/form-field-directives.css';
+
+:root {
+  /* Colors */
+  --inputFieldPrimaryOutline: #c7c7c7;
+  --inputFieldPrimaryBackground: #ffffff;
+  --inputFieldActiveOutline: #1a73e8;
+  --inputFieldDisabledBackground: #f5f5f5;
+  --inputFieldDisabledOutline: #e0e0e0;
+
+  --fontPrimary: #111111;
+  --fontSecondary: #6b6b6b;
+  --fontDisabled: #aaaaaa;
+  --fontError: #d32f2f;
+  --fontLink: #1a73e8;
+
+  --outlineError: #d32f2f;
+  --iconError: #d32f2f;
+
+  /* Typography */
+  --fontFamily: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fontSize12: 12px;
+  --fontSize14: 14px;
+  --fontSize16: 16px;
+
+  /* Spacing */
+  --space4: 4px;
+  --space8: 8px;
+  --space12: 12px;
+
+  /* Sizing */
+  --height24: 24px;
+  --height52: 52px;
+  --height140: 140px;
+  --width24: 24px;
+
+  /* Shape */
+  --radius12: 12px;
+  --border1: 1px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fontFamily);
+  padding: 2rem;
+  background: #f5f5f5;
+  color: var(--fontPrimary);
+}

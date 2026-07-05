@@ -1,0 +1,80 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": "00892243-02d8-4327-9276-867ea79cff7a"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "angular-library-app": {
+      "projectType": "application",
+      "root": "src/apps",
+      "sourceRoot": "src/apps",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/angular-library-app",
+            "index": "src/apps/index.html",
+            "browser": "src/apps/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "styles": ["src/apps/styles.css"],
+            "scripts": [],
+            "assets": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": { "buildTarget": "angular-library-app:build:production" },
+            "development": { "buildTarget": "angular-library-app:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "form-fields": {
+      "projectType": "library",
+      "root": "projects/form-fields",
+      "sourceRoot": "projects/form-fields/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/form-fields/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/form-fields/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "projects/form-fields/tsconfig.spec.json"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "form-fields",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/forms": "^20.3.0",
+    "ng-primitives": "^0.95.0",
+    "@angular/common": "^20.3.0",
+    "@angular/core": "^20.3.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,233 @@
+:where([beonFlFormField]) {
+  --beon-fl-end-rail-width: 0px;
+  --beon-fl-subscript-line-height: calc(var(--fontSize12, 12px) * 1.4);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space4, 4px);
+  width: 100%;
+}
+
+:where([beonFlFormField]):not(:has([beonFlFormSubscript]))::after {
+  content: '';
+  display: block;
+  width: 100%;
+  min-height: var(--beon-fl-subscript-line-height);
+}
+
+:where([beonFlLabel]) {
+  position: absolute;
+  left: var(--space12, 12px);
+  top: calc(var(--height52, 52px) / 2);
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+  color: var(--fontSecondary);
+  font-family: var(--fontFamily);
+  font-style: normal;
+  font-size: var(--fontSize16, 16px);
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  margin: 0;
+  transition: top 0.16s ease, transform 0.16s ease, font-size 0.16s ease, letter-spacing 0.16s ease;
+}
+
+:where(input[beonFlFormControl]),
+:where(textarea[beonFlFormControl]) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22px calc(var(--space12, 12px) + var(--beon-fl-end-rail-width)) 6px var(--space12, 12px);
+  border: var(--border1, 1px) solid var(--inputFieldPrimaryOutline);
+  border-radius: var(--radius12, 12px);
+  background-color: var(--inputFieldPrimaryBackground);
+  color: var(--fontPrimary);
+  font-family: var(--fontFamily);
+  font-style: normal;
+  font-size: var(--fontSize16, 16px);
+  font-weight: 400;
+  line-height: 100%;
+  font-feature-settings: 'liga' off, 'clig' off;
+}
+
+:where(input[beonFlFormControl]) {
+  height: var(--height52, 52px);
+}
+
+:where(textarea[beonFlFormControl]) {
+  min-height: var(--height140, 140px);
+  resize: vertical;
+  line-height: 140%;
+}
+
+:where([beonFlFormField]):has(textarea[beonFlFormControl])::before {
+  content: '';
+  position: absolute;
+  left: var(--border1, 1px);
+  right: var(--border1, 1px);
+  top: var(--border1, 1px);
+  height: var(--height24, 24px);
+  background-color: var(--inputFieldPrimaryBackground);
+  border-top-left-radius: calc(var(--radius12, 12px) - var(--border1, 1px));
+  border-top-right-radius: calc(var(--radius12, 12px) - var(--border1, 1px));
+  pointer-events: none;
+  z-index: 1;
+}
+
+:where([beonFlFormField]):has(textarea[beonFlFormControl][disabled])::before,
+:where([beonFlFormField]):has(textarea[beonFlFormControl][readonly])::before {
+  background-color: var(--inputFieldDisabledBackground);
+}
+
+:where(input[beonFlFormControl])::placeholder,
+:where(textarea[beonFlFormControl])::placeholder {
+  color: transparent;
+}
+
+:where(input[beonFlFormControl]):focus,
+:where(input[beonFlFormControl]):focus-visible,
+:where(textarea[beonFlFormControl]):focus,
+:where(textarea[beonFlFormControl]):focus-visible {
+  border-color: var(--inputFieldActiveOutline);
+  outline: none;
+}
+
+:where([beonFlFormField]):has(input[beonFlFormControl]:focus) :where([beonFlLabel]),
+:where([beonFlFormField]):has(textarea[beonFlFormControl]:focus) :where([beonFlLabel]),
+:where([beonFlFormField]):has(input[beonFlFormControl][data-has-value='true']) :where([beonFlLabel]),
+:where([beonFlFormField]):has(textarea[beonFlFormControl][data-has-value='true']) :where([beonFlLabel]) {
+  top: var(--space8, 8px);
+  transform: none;
+  font-size: var(--fontSize14, 14px);
+  letter-spacing: 0.25px;
+}
+
+:where(input[beonFlFormControl])[disabled],
+:where(textarea[beonFlFormControl])[disabled] {
+  background-color: var(--inputFieldDisabledBackground);
+  border-color: var(--inputFieldDisabledOutline, var(--inputFieldPrimaryOutline));
+  color: var(--fontDisabled);
+}
+
+:where(input[beonFlFormControl])[readonly],
+:where(textarea[beonFlFormControl])[readonly] {
+  background-color: var(--inputFieldDisabledBackground);
+  border-color: var(--inputFieldPrimaryOutline);
+  color: var(--fontDisabled);
+}
+
+:where(input[beonFlFormControl][data-touched][data-invalid]),
+:where(textarea[beonFlFormControl][data-touched][data-invalid]) {
+  border-color: var(--outlineError);
+  color: var(--fontError);
+}
+
+:where([beonFlFormValidationError]) {
+  display: none;
+  color: var(--fontError);
+  margin: 0;
+  width: auto;
+  font-family: var(--fontFamily);
+  font-style: normal;
+  font-size: var(--fontSize12, 12px);
+  font-weight: 400;
+  line-height: 140%;
+}
+
+:where([beonFlFormAssistiveText]) {
+  display: block;
+  color: var(--fontSecondary);
+  margin: 0;
+  font-family: var(--fontFamily);
+  font-style: normal;
+  font-size: var(--fontSize12, 12px);
+  font-weight: 400;
+  line-height: 140%;
+}
+
+:where([beonFlFormSubscript]) {
+  width: 100%;
+  min-height: var(--beon-fl-subscript-line-height);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space8, 8px);
+  align-items: start;
+}
+
+:where([beonFlFormSubscript]) :where([beonFlFormAssistiveText]),
+:where([beonFlFormSubscript]) :where([beonFlFormValidationError]) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+:where([beonFlFormSubscript]) :where([beonFlFormSubscriptEnd]) {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  text-align: right;
+  color: var(--fontSecondary);
+  margin: 0;
+  font-family: var(--fontFamily);
+  font-style: normal;
+  font-size: var(--fontSize12, 12px);
+  font-weight: 400;
+  line-height: 140%;
+}
+
+:where([beonFlLabel][data-touched][data-invalid]) {
+  color: var(--fontError);
+}
+
+:where([beonFlFormValidationError][data-touched][data-validator='fail']) {
+  display: block;
+}
+
+:where([beonFlFormSubscript])
+  :where([beonFlFormValidationError][data-touched][data-validator='fail'] ~ [beonFlFormValidationError][data-touched][data-validator='fail']) {
+  display: none;
+}
+
+:where([beonFlFormSubscript]):has([beonFlFormValidationError][data-touched][data-validator='fail']) :where([beonFlFormAssistiveText]) {
+  display: none;
+}
+
+:where([beonFlFormField]) .beon-fl-form-end-rail {
+  position: absolute;
+  top: calc(var(--height52, 52px) / 2);
+  right: var(--space12, 12px);
+  transform: translateY(-50%);
+  align-items: center;
+  gap: var(--space8, 8px);
+  z-index: 2;
+}
+
+:where([beonFlFormField]) .beon-fl-form-end-rail-icon {
+  display: flex;
+  width: var(--width24, 24px);
+  height: var(--height24, 24px);
+  color: var(--iconError);
+}
+
+:where([beonFlFormField]) .beon-fl-form-end-rail-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+:where([beonFlFormField]) .beon-fl-form-end-rail-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: var(--fontLink);
+  font-family: var(--fontFamily);
+  font-style: normal;
+  font-size: var(--fontSize14, 14px);
+  font-weight: 600;
+  line-height: 150%;
+  white-space: nowrap;
+}

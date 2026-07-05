@@ -1,0 +1,57 @@
+<main class="demo-container">
+  <h1>Form Fields Demo</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+    <!-- Name field -->
+    <div beonFlFormField>
+      <label beonFlLabel>Full Name</label>
+      <input beonFlFormControl formControlName="name" type="text" />
+      <div beonFlFormSubscript>
+        <span beonFlFormValidationError validator="required">Full name is required.</span>
+        <span beonFlFormAssistiveText>Enter your first and last name.</span>
+      </div>
+    </div>
+
+    <!-- Email field -->
+    <div beonFlFormField>
+      <label beonFlLabel>Email</label>
+      <input beonFlFormControl formControlName="email" type="email" />
+      <div beonFlFormSubscript>
+        <span beonFlFormValidationError validator="required">Email is required.</span>
+        <span beonFlFormValidationError validator="email">Enter a valid email address.</span>
+        <span beonFlFormAssistiveText>We'll never share your email.</span>
+      </div>
+    </div>
+
+    <!-- Password field with secret toggle -->
+    <div beonFlFormField>
+      <label beonFlLabel>Password</label>
+      <input
+        beonFlFormControl
+        beonFlFormControlSecretToggle
+        formControlName="password"
+        beonFlSecretToggleShowText="Show"
+        beonFlSecretToggleHideText="Hide"
+      />
+      <div beonFlFormSubscript>
+        <span beonFlFormValidationError validator="required">Password is required.</span>
+        <span beonFlFormValidationError validator="minlength">Minimum 8 characters required.</span>
+        <span beonFlFormAssistiveText>Use at least 8 characters.</span>
+      </div>
+    </div>
+
+    <!-- Bio textarea -->
+    <div beonFlFormField>
+      <label beonFlLabel>Bio</label>
+      <textarea beonFlFormControl formControlName="bio"></textarea>
+      <div beonFlFormSubscript>
+        <span beonFlFormAssistiveText>Tell us a little about yourself.</span>
+        <span beonFlFormSubscriptEnd></span>
+      </div>
+    </div>
+
+    <button type="submit">Submit</button>
+
+  </form>
+</main>
